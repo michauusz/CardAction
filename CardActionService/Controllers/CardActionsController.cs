@@ -1,4 +1,4 @@
-﻿using CardActionService.Services;
+﻿using CardActionService.Interfaces.Services;
 using Microsoft.AspNetCore.Mvc;
 
 namespace CardActionService.Controllers
@@ -7,10 +7,10 @@ namespace CardActionService.Controllers
     [Route("api/[controller]")]
     public class CardActionsController : ControllerBase
     {
-        private readonly CardService _cardService;
-        private readonly AllowedActionService _allowedActionService;
+        private readonly ICardService _cardService;
+        private readonly IAllowedActionService _allowedActionService;
 
-        public CardActionsController(CardService cardService, AllowedActionService allowedActionService)
+        public CardActionsController(ICardService cardService, IAllowedActionService allowedActionService)
         {
             _cardService = cardService;
             _allowedActionService = allowedActionService;
